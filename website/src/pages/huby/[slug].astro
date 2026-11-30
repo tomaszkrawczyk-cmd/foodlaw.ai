@@ -24,7 +24,7 @@ const relatedFaqs = faqs.pl.filter((f) => hub.related.includes(f.slug));
     { name: hub.title, item: hubUrl('pl', hub.slug) },
   ])}
 >
-  <script type="application/ld+json" set:html={JSON.stringify(articleLd('pl', hubUrl('pl', hub.slug), hub.title, hub.description))} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd('pl', hubUrl('pl', hub.slug), hub.title, hub.description))} />
 
   <nav class="text-sm text-primary-600 mb-4" aria-label="Breadcrumb">
     <a href="/" class="hover:underline">FOODLAW.ai</a> /

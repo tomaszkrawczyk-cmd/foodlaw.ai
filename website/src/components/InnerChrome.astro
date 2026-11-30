@@ -27,6 +27,7 @@ const altUrl = (props.t.lang === 'pl' ? props.hreflangEn : props.hreflangPl).rep
   hreflangEn={props.hreflangEn}
   crumbs={props.crumbs}
 >
+  <slot name="head" slot="head" />
   <LanguageSwitcher t={props.t} altUrl={altUrl} />
   <main id="main" class="pt-24 pb-16 px-4 sm:px-6 lg:px-8">
     <div class="max-w-3xl mx-auto">

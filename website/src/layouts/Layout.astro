@@ -213,6 +213,7 @@ const skipLabel = t.lang === 'pl' ? 'Przejdź do treści' : 'Skip to content';
         "item": crumb.item
       }))
     })} />
+    <slot name="head" />
   </head>
   <body class="bg-white text-gray-900 antialiased">
     <a class="skip-link" href="#main">{skipLabel}</a>
