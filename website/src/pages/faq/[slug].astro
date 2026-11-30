@@ -24,7 +24,7 @@ const hub = hubs.pl.find((h) => h.slug === item.hubSlug);
     { name: item.question, item: faqUrl('pl', item.slug) },
   ])}
 >
-  <script type="application/ld+json" set:html={JSON.stringify(faqPageLd('pl', faqUrl('pl', item.slug), [item]))} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqPageLd('pl', faqUrl('pl', item.slug), [item]))} />
 
   <nav class="text-sm text-primary-600 mb-4" aria-label="Breadcrumb">
     <a href="/" class="hover:underline">FOODLAW.ai</a> /
