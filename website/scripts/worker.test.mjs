@@ -41,6 +41,10 @@ test('apex responses keep the body and gain security headers', async () => {
   assert.match(response.headers.get('content-security-policy'), /frame-ancestors 'none'/);
 });
 
+test('HSTS max-age matches the foodlaw.ai zone (180 days, no preload)', () => {
+  assert.equal(SECURITY_HEADERS['Strict-Transport-Security'], 'max-age=15552000; includeSubDomains');
+});
+
 // The 30 <loc> values from website/src/pages/sitemap.xml.ts.
 const SITEMAP_PATHS = [
   '/',
