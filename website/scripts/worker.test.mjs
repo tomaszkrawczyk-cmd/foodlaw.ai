@@ -75,12 +75,14 @@ test('HSTS max-age matches the foodlaw.ai zone (180 days, no preload)', () => {
   assert.equal(SECURITY_HEADERS['Strict-Transport-Security'], 'max-age=15552000; includeSubDomains');
 });
 
-// The 30 <loc> values from website/src/pages/sitemap.xml.ts.
+// The <loc> values from website/src/pages/sitemap.xml.ts.
 const SITEMAP_PATHS = [
   '/',
   '/en/',
   '/serwer-mcp/',
   '/en/mcp-server/',
+  '/bezpieczenstwo/',
+  '/en/security/',
   '/faq/',
   '/en/faq/',
   '/faq/czym-jest-prawo-zywnosciowe/',
@@ -144,7 +146,7 @@ function refusingAssets() {
 }
 
 test('legacy WordPress paths are 410 and are not redirected', async () => {
-  assert.equal(SITEMAP_PATHS.length, 30);
+  assert.equal(SITEMAP_PATHS.length, 32);
   for (const url of LEGACY_URLS) {
     const response = await handleRequest(new Request(url), refusingAssets());
     assert.equal(response.status, 410, url);
@@ -256,6 +258,8 @@ test('security.txt Expires is a future timestamp and the file is not rewritten',
   assert.ok(when > Date.now(), expires);
   assert.match(text, /^Contact: mailto:tomaszkrawczyk@supplemental\.pl$/m);
   assert.match(text, /^Canonical: https:\/\/foodlaw\.ai\/\.well-known\/security\.txt$/m);
+  assert.match(text, /^Policy: https:\/\/foodlaw\.ai\/bezpieczenstwo\/$/m);
+  assert.match(text, /^Policy: https:\/\/foodlaw\.ai\/en\/security\/$/m);
 });
 
 test('LLM corpus allows cross-origin GET and HTML 404s for those names do not', async () => {

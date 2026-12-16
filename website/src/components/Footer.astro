@@ -13,6 +13,7 @@ const home = lang === 'pl' ? '/' : '/en/';
 const faqHref = lang === 'pl' ? '/faq/' : '/en/faq/';
 const hubsHref = lang === 'pl' ? '/huby/' : '/en/hubs/';
 const mcpHref = MCP_PATH[lang];
+const securityHref = lang === 'pl' ? '/bezpieczenstwo/' : '/en/security/';
 ---
 
 <footer class="bg-primary-900 text-white py-12 px-4 sm:px-6 lg:px-8">
@@ -54,6 +55,9 @@ const mcpHref = MCP_PATH[lang];
       </div>
       <div>
         <h4 class="font-semibold mb-3">{t.footer.legal}</h4>
+        <p class="text-sm mb-3">
+          <a href={securityHref} class="text-primary-200 hover:text-white transition-smooth">{t.footer.security}</a>
+        </p>
         <p class="text-sm text-primary-200">{t.footer.disclaimer}</p>
       </div>
     </div>

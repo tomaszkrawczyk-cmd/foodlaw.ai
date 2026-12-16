@@ -1,0 +1,135 @@
+---
+import InnerChrome from './InnerChrome.astro';
+import type { Translation } from '../i18n/translations';
+import { crumbs, NAP } from '../data/geo';
+
+interface Props {
+  t: Translation;
+}
+
+const { t } = Astro.props;
+const lang = t.lang === 'en' ? 'en' : 'pl';
+const s = t.security;
+const pageUrl = lang === 'pl' ? 'https://foodlaw.ai/bezpieczenstwo/' : 'https://foodlaw.ai/en/security/';
+const homePath = lang === 'pl' ? '/' : '/en/';
+const plUrl = 'https://foodlaw.ai/bezpieczenstwo/';
+const enUrl = 'https://foodlaw.ai/en/security/';
+
+function urlBreaks(href: string): Array<{ kind: 'text' | 'break'; value: string }> {
+  const [scheme, rest] = href.split('://');
+  const parts: Array<{ kind: 'text' | 'break'; value: string }> = [
+    { kind: 'text', value: `${scheme}://` },
+    { kind: 'break', value: '' },
+  ];
+  rest.split('/').forEach((segment, index) => {
+    if (index > 0) {
+      parts.push({ kind: 'text', value: '/' });
+      parts.push({ kind: 'break', value: '' });
+    }
+    parts.push({ kind: 'text', value: segment });
+  });
+  return parts;
+}
+
+const securityTxtLinks = [
+  { href: 'https://foodlaw.ai/.well-known/security.txt', external: false },
+  { href: 'https://app.foodlaw.ai/.well-known/security.txt', external: true },
+] as const;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${pageUrl}#webpage`,
+  url: pageUrl,
+  name: s.metaTitle,
+  description: s.metaDescription,
+  inLanguage: lang,
+  dateModified: '2026-12-16',
+  isPartOf: { '@id': 'https://foodlaw.ai/#website' },
+  publisher: { '@id': 'https://foodlaw.ai/#org' },
+};
+---
+
+<InnerChrome
+  t={t}
+  pageTitle={s.metaTitle}
+  pageDescription={s.metaDescription}
+  canonical={pageUrl}
+  hreflangPl={plUrl}
+  hreflangEn={enUrl}
+  crumbs={crumbs(lang, [{ name: s.crumb, item: pageUrl }])}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <nav class="text-sm text-primary-600 mb-4" aria-label="Breadcrumb">
+    <a href={homePath} class="hover:underline">FOODLAW.ai</a>
+    <span aria-hidden="true"> / </span>
+    <span>{s.crumb}</span>
+  </nav>
+
+  <h1 class="text-3xl sm:text-4xl font-bold text-primary-800 mb-4">{s.title}</h1>
+  <p class="text-lg text-gray-700 leading-relaxed mb-10">{s.lead}</p>
+
+  <section class="mb-10">
+    <h2 class="text-2xl font-bold text-primary-800 mb-3">{s.headersTitle}</h2>
+    <p class="text-gray-700 leading-relaxed">{s.headersBody}</p>
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-2xl font-bold text-primary-800 mb-3">{s.httpsTitle}</h2>
+    <p class="text-gray-700 leading-relaxed">{s.httpsBody}</p>
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-2xl font-bold text-primary-800 mb-3">{s.txtTitle}</h2>
+    <p class="text-gray-700 leading-relaxed">
+      {s.txtBefore}{' '}
+      {securityTxtLinks.map((link, index) => (
+        <>
+          {index === 1 && <> {s.txtAppBefore}{' '}</>}
+          <a
+            class="font-semibold text-primary-700 hover:underline"
+            href={link.href}
+            target={link.external ? '_blank' : undefined}
+            rel={link.external ? 'noopener noreferrer' : undefined}
+          >
+            {urlBreaks(link.href).map((part) => (part.kind === 'break' ? <wbr /> : part.value))}
+          </a>.
+        </>
+      ))}
+      {' '}{s.txtPolicy}
+    </p>
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-2xl font-bold text-primary-800 mb-3">{s.emailTitle}</h2>
+    <p class="text-gray-700 leading-relaxed">{s.emailBody}</p>
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-2xl font-bold text-primary-800 mb-3">{s.cloudflareTitle}</h2>
+    <p class="text-gray-700 leading-relaxed">{s.cloudflareBody}</p>
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-2xl font-bold text-primary-800 mb-3">{s.certTitle}</h2>
+    <p class="text-gray-700 leading-relaxed">
+      {s.certBefore}{' '}
+      <a class="font-semibold text-primary-700 hover:underline" href="https://moje.cert.pl/" target="_blank" rel="noopener noreferrer">moje.cert.pl</a>
+      {s.certAfter}
+    </p>
+  </section>
+
+  <section class="rounded-xl bg-primary-50 border border-primary-100 p-5">
+    <h2 class="text-xl font-bold text-primary-800 mb-3">{s.promiseTitle}</h2>
+    <p class="text-gray-700 leading-relaxed">
+      {s.promiseBody}{' '}
+      <a class="font-semibold text-primary-700 hover:underline" href={`mailto:${NAP.email}`}>{NAP.email}</a>.
+    </p>
+    <p class="text-gray-700 leading-relaxed mt-3">
+      {s.privacyBefore}{' '}
+      <a class="font-semibold text-primary-700 hover:underline" href={s.privacyHref} target="_blank" rel="noopener noreferrer">{s.privacyLabel}</a>.
+    </p>
+    <p class="text-sm text-primary-700 mt-4">{s.updated}</p>
+  </section>
+</InnerChrome>
