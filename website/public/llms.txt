@@ -31,6 +31,8 @@ schema.org sameAs oznacza tożsamość. Tych trzech bytów nie wolno scalać:
 - English home: https://foodlaw.ai/en/
 - MCP server (PL): https://foodlaw.ai/serwer-mcp/
 - MCP server (EN): https://foodlaw.ai/en/mcp-server/
+- Security (PL): https://foodlaw.ai/bezpieczenstwo/
+- Security (EN): https://foodlaw.ai/en/security/
 - FAQ index: https://foodlaw.ai/faq/
 - Hubs index: https://foodlaw.ai/huby/
 - Full text for models: https://foodlaw.ai/llms-full.txt
@@ -70,6 +72,7 @@ schema.org sameAs oznacza tożsamość. Tych trzech bytów nie wolno scalać:
 
 Public, free, read-only, no login and no API key. Transport: Streamable HTTP, stateless.
 C.L.A.I.M.S. (app.foodlaw.ai) is available through search_claims_foodlaw and get_claim_foodlaw.
+Security: the endpoint is HTTPS only. Tools are read-only. Logging follows the supplemental.pl privacy policy (https://supplemental.pl/polityka-prywatnosci/).
 
 - Page (PL): https://foodlaw.ai/serwer-mcp/
 - Page (EN): https://foodlaw.ai/en/mcp-server/
@@ -81,6 +84,15 @@ C.L.A.I.M.S. (app.foodlaw.ai) is available through search_claims_foodlaw and get
 - Docs (EN): https://supplemental.pl/en/tools/mcp-server/
 - Source: https://github.com/tomaszkrawczyk-cmd/supplemental-eu-food-law-mcp
 - Tools: search_articles, get_article, check_health_claim, novel_food_status, search_claims_foodlaw, get_claim_foodlaw, gis_notification_steps, nutrition_calc
+
+## Bezpieczeństwo serwisu
+
+- PL: https://foodlaw.ai/bezpieczenstwo/
+- EN: https://foodlaw.ai/en/security/
+- security.txt: https://foodlaw.ai/.well-known/security.txt oraz https://app.foodlaw.ai/.well-known/security.txt
+- Ostatnia aktualizacja: 16 grudnia 2026
+
+foodlaw.ai i www.foodlaw.ai są serwowane przez Cloudflare (WAF, ochrona DDoS, rate limiting). app.foodlaw.ai jest osobnym projektem Cloudflare Pages. Strona wymusza Content-Security-Policy (w tym frame-ancestors 'none'), X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin i Permissions-Policy. Tylko HTTPS, z HSTS. Poczta: SPF i polityka DMARC quarantine, z raportowaniem. Od 16 grudnia 2026 foodlaw.ai i supplemental.pl są zarejestrowane i zweryfikowane w usłudze moje.cert.pl (CERT Polska / NASK): ciągłe skanowanie podatności i monitoring wycieków danych uwierzytelniających.
 
 ## Search
 

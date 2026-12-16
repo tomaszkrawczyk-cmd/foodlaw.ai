@@ -12,6 +12,8 @@ Open corpus: https://github.com/tomaszkrawczyk-cmd/foodlaw.ai
 MCP server (public, read-only, no API key): https://mcp.supplemental.pl/mcp
 MCP page (PL): https://foodlaw.ai/serwer-mcp/
 MCP page (EN): https://foodlaw.ai/en/mcp-server/
+Site security (PL): https://foodlaw.ai/bezpieczenstwo/
+Site security (EN): https://foodlaw.ai/en/security/
 
 ## FAQ PL
 
@@ -35,6 +37,14 @@ Novel food (nowa żywność) to żywność, która nie była w znacznym stopniu 
 URL: https://foodlaw.ai/faq/jak-dziala-system-rasff/
 RASFF (Rapid Alert System for Food and Feed) to unijny system wczesnego ostrzegania o zagrożeniach związanych z żywnością i paszami. Państwa członkowskie zgłaszają powiadomienia (alert, information, border rejection). Dla przedsiębiorcy oznacza to m.in. wycofanie, powiadomienie konsumentów i dokumentację identyfikowalności.
 
+## Site security
+
+URL (PL): https://foodlaw.ai/bezpieczenstwo/
+URL (EN): https://foodlaw.ai/en/security/
+Last updated: 16 December 2026.
+
+foodlaw.ai and www.foodlaw.ai are served through Cloudflare (WAF, DDoS protection, rate limiting). app.foodlaw.ai is a separate Cloudflare Pages project. The site enforces a Content-Security-Policy (including frame-ancestors 'none'), X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin and a Permissions-Policy. HTTPS only, with HSTS. Mail uses SPF and a DMARC policy of quarantine, with reporting. security.txt: https://foodlaw.ai/.well-known/security.txt and https://app.foodlaw.ai/.well-known/security.txt. Since 16 December 2026, foodlaw.ai and supplemental.pl are registered and verified in CERT Polska’s moje.cert.pl service: continuous vulnerability scanning and leaked-credentials monitoring by CERT Polska / NASK.
+
 ## Key law
 
 - Regulation (EC) No 178/2002 — General Food Law
@@ -55,6 +65,7 @@ Docs (PL): https://supplemental.pl/narzedzia/serwer-mcp/
 Docs (EN): https://supplemental.pl/en/tools/mcp-server/
 Source: https://github.com/tomaszkrawczyk-cmd/supplemental-eu-food-law-mcp
 Transport: Streamable HTTP, stateless. Authentication: none. Free, read-only, no API key.
+Security: HTTPS only. Tools are read-only. Logging follows the supplemental.pl privacy policy: https://supplemental.pl/polityka-prywatnosci/ (EN: https://supplemental.pl/en/privacy-policy/).
 Server: supplemental-pl 1.1.0 — supplemental.pl — EU/PL food law
 
 Read-only EU/Polish food-law reference from supplemental.pl (Tomasz Krawczyk). Tools: knowledge articles (PL/EN/DE), the official EU Register of health claims and the EU Novel Food Catalogue (EC data, CC BY 4.0), C.L.A.I.M.S. claim matching incl. botanicals on hold, the Polish GIS notification procedure, and a deterministic nutrition calculation (Nutrimetr). Rules: an EFSA opinion is not an authorisation; botanicals on hold are not authorised; a GIS notification is not a novel food authorisation. Every result links a supplemental.pl page and a legal source. Not legal advice. No prices.

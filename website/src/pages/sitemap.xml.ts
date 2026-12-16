@@ -39,6 +39,7 @@ export const GET: APIRoute = () => {
   const blocks = [
     pair('https://foodlaw.ai/', 'https://foodlaw.ai/en/', '1.0', '0.9'),
     pair('https://foodlaw.ai/serwer-mcp/', 'https://foodlaw.ai/en/mcp-server/', '0.8', '0.7', '2026-11-17'),
+    pair('https://foodlaw.ai/bezpieczenstwo/', 'https://foodlaw.ai/en/security/', '0.5', '0.4', '2026-12-16'),
     pair(faqIndexUrl('pl'), faqIndexUrl('en'), '0.8', '0.7'),
     ...faqs.pl.map((item) => pair(faqUrl('pl', item.slug), faqUrl('en', item.altSlug), '0.7', '0.6')),
     pair(hubIndexUrl('pl'), hubIndexUrl('en'), '0.8', '0.7'),
