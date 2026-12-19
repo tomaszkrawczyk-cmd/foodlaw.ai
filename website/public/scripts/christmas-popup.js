@@ -1,22 +1,17 @@
 /*!
  * Christmas greeting card pop-up — temporary, self-expiring.
- * Shows once a day, 19 Dec 2026 – 6 Jan 2027 (Europe/Warsaw), closes
- * itself after 10 s. Language: page language, then browser language.
- * No tracking, no cookies; only a localStorage day stamp.
+ * Shows once a day per language, separately on the home page and on the
+ * first subpage, 19 Dec 2026 – 6 Jan 2027 (Europe/Warsaw); closes itself
+ * after 10 s. Language: page language, then browser language. A language
+ * or route change without a reload (SPA) is picked up too.
+ * No tracking, no cookies; only localStorage day stamps.
  * To remove: delete this file and its <script> tag / injector.
  */
 (function () {
   'use strict';
   var START = Date.UTC(2026, 11, 18, 23, 0, 0); // 19 Dec 2026 00:00 Warsaw
   var END = Date.UTC(2027, 0, 6, 23, 0, 0);     // 7 Jan 2027 00:00 Warsaw
-  var now = Date.now();
-  if (now < START || now >= END) return;
-
-  var KEY = 'supp-christmas-card-2026';
-  var today = new Date().toDateString();
-  try {
-    if (window.localStorage.getItem(KEY) === today) return;
-  } catch (e) { /* private mode: still show once per page */ }
+  if (Date.now() < START || Date.now() >= END) return;
 
   var T = {
     pl: ['Wesołych Świąt Bożego Narodzenia i pomyślnego Nowego Roku 2027.',
@@ -64,10 +59,26 @@
     }
     return 'en';
   }
-  var t = T[pickLang()];
+  // Home page (incl. a language root like /en/) vs any subpage: the card
+  // shows once a day in each, per language — so switching language, or
+  // moving from the home page to a first subpage, shows it again there.
+  function pageKind() {
+    var p = window.location.pathname.replace(/\/+$/, '');
+    return (p === '' || /^\/(en|de|fr|cs|sk|ro|uk|zh|ja)$/.test(p)) ? 'home' : 'sub';
+  }
+  function stampKey(lang) {
+    return 'supp-christmas-card-2026-' + lang + '-' + pageKind();
+  }
 
-  function show() {
-    try { window.localStorage.setItem(KEY, today); } catch (e) {}
+  var open = false;
+  var scheduled = null;
+  var shown = {}; // in-memory guard when localStorage is unavailable
+
+  function show(lang) {
+    var t = T[lang];
+    shown[stampKey(lang)] = true;
+    try { window.localStorage.setItem(stampKey(lang), new Date().toDateString()); } catch (e) {}
+    open = true;
     var css =
       '.sm-xmas-overlay{position:fixed;inset:0;z-index:2147483646;background:rgba(20,12,4,.72);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .4s}' +
       '.sm-xmas-overlay.sm-xmas-in{opacity:1}' +
@@ -114,6 +125,8 @@
       clearTimeout(timer);
       document.removeEventListener('keydown', onKey);
       if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      open = false;
+      scheduled = null;
     }
     function onKey(e) { if (e.key === 'Escape') close(); }
     x.addEventListener('click', close);
@@ -121,9 +134,38 @@
     document.addEventListener('keydown', onKey);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { setTimeout(show, 1000); });
-  } else {
-    setTimeout(show, 1000);
+  function maybeShow() {
+    if (open || Date.now() >= END) return;
+    var lang = pickLang();
+    var key = stampKey(lang);
+    if (scheduled === key || shown[key]) return;
+    try {
+      if (window.localStorage.getItem(key) === new Date().toDateString()) return;
+    } catch (e) { /* private mode: still show once per page/language */ }
+    scheduled = key;
+    setTimeout(function () {
+      if (scheduled !== key) return;
+      scheduled = null;
+      // Language/route may have changed during the wait: re-evaluate then.
+      if (stampKey(pickLang()) !== key) { maybeShow(); return; }
+      if (!open) show(lang);
+    }, 1000);
   }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', maybeShow);
+  } else {
+    maybeShow();
+  }
+  // SPA language/route changes without a reload.
+  window.addEventListener('popstate', maybeShow);
+  window.addEventListener('hashchange', maybeShow);
+  if (window.MutationObserver) {
+    new MutationObserver(maybeShow).observe(document.documentElement,
+      { attributes: true, attributeFilter: ['lang'] });
+  }
+  var poll = setInterval(function () {
+    if (Date.now() >= END) { clearInterval(poll); return; }
+    maybeShow();
+  }, 1000);
 })();
