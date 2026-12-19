@@ -1,7 +1,7 @@
 /*!
  * Christmas greeting card pop-up — temporary, self-expiring.
- * Shows once a day per language, separately on the home page and on the
- * first subpage, 19 Dec 2026 – 6 Jan 2027 (Europe/Warsaw); closes itself
+ * Shows once a day per language, on whichever page is visited first,
+ * 19 Dec 2026 – 6 Jan 2027 (Europe/Warsaw); closes itself
  * after 10 s. Language: page language, then browser language. A language
  * or route change without a reload (SPA) is picked up too.
  * No tracking, no cookies; only localStorage day stamps.
@@ -59,15 +59,11 @@
     }
     return 'en';
   }
-  // Home page (incl. a language root like /en/) vs any subpage: the card
-  // shows once a day in each, per language — so switching language, or
-  // moving from the home page to a first subpage, shows it again there.
-  function pageKind() {
-    var p = window.location.pathname.replace(/\/+$/, '');
-    return (p === '' || /^\/(en|de|fr|cs|sk|ro|uk|zh|ja)$/.test(p)) ? 'home' : 'sub';
-  }
+  // Once a day per language, whichever page is visited first (home or a
+  // subpage). Switching language shows it again in the new language;
+  // further subpages in the same language do not.
   function stampKey(lang) {
-    return 'supp-christmas-card-2026-' + lang + '-' + pageKind();
+    return 'supp-christmas-card-2026-' + lang;
   }
 
   var open = false;
@@ -140,7 +136,11 @@
     var key = stampKey(lang);
     if (scheduled === key || shown[key]) return;
     try {
-      if (window.localStorage.getItem(key) === new Date().toDateString()) return;
+      var today = new Date().toDateString();
+      // Legacy keys from the home/subpage version: already seen today counts.
+      if (window.localStorage.getItem(key) === today ||
+          window.localStorage.getItem(key + '-home') === today ||
+          window.localStorage.getItem(key + '-sub') === today) return;
     } catch (e) { /* private mode: still show once per page/language */ }
     scheduled = key;
     setTimeout(function () {
