@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="2027">
+  <rect width="840" height="520" fill="#101826"/>
+  <rect x="28" y="28" width="784" height="464" fill="none" stroke="#c9a45c" stroke-width="1.5"/>
+  <rect x="40" y="40" width="760" height="440" fill="none" stroke="#c9a45c" stroke-width="0.75" opacity="0.55"/>
+  <g fill="none" stroke="#c9a45c" opacity="0.9">
+    <circle cx="420" cy="238" r="150" stroke-width="1"/>
+    <circle cx="420" cy="238" r="132" stroke-width="0.75" opacity="0.6"/>
+    <path d="M270 238 A150 150 0 0 1 420 88" stroke-width="3"/>
+    <path d="M570 238 A150 150 0 0 1 420 388" stroke-width="3" opacity="0.65"/>
+  </g>
+  <g fill="#c9a45c">
+    <circle cx="420" cy="88" r="4"/><circle cx="570" cy="238" r="3"/><circle cx="420" cy="388" r="4"/><circle cx="270" cy="238" r="3"/>
+  </g>
+  <text x="420" y="272" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="118" letter-spacing="10" fill="#f4ead2">2027</text>
+  <line x1="320" y1="428" x2="520" y2="428" stroke="#c9a45c" stroke-width="1.5"/>
+  <rect x="413" y="421" width="14" height="14" transform="rotate(45 420 428)" fill="#101826" stroke="#c9a45c" stroke-width="1.5"/>
+  <text x="420" y="466" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" letter-spacing="7" fill="#c9a45c">SUPPLEMENTAL</text>
+</svg>
